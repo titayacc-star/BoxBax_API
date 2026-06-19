@@ -10,7 +10,9 @@ import { adminController } from './modules/admin/admin.controller';
 import { supervisorController } from './modules/supervisor/supervisor.controller';
 
 // Ensure tables exist before serving (safe if seed already ran).
+console.log(`[startup] Running database migration (db: ${env.DB_PATH})...`);
 migrate();
+console.log('[startup] Migration complete.');
 
 export const app = new Elysia({ adapter: node() })
   // Global error mapper → standard error envelope (api-spec-login.md §4).
@@ -42,9 +44,19 @@ export const app = new Elysia({ adapter: node() })
 
 // Only listen when run directly (so tests can import `app` without binding a port).
 if (process.argv[1] && /index\.(ts|js)$/.test(process.argv[1])) {
+  const startedAt = new Date();
   app.listen(env.PORT, () => {
-    console.log(`🦊 💕 Warehouse Login API listening on http://localhost:${env.PORT}`);
-    console.log(`   Base path:  /api/v1`);
-    console.log(`   Swagger UI: http://localhost:${env.PORT}/swagger`);
+    console.log('');
+    console.log('🦊 💕 Warehouse Login API started');
+    console.log(`   Started at:   ${startedAt.toISOString()}`);
+    console.log(`   Environment:  ${process.env.NODE_ENV || 'development'}`);
+    console.log(`   Node version: ${process.version}`);
+    console.log(`   URL:          http://localhost:${env.PORT}`);
+    console.log(`   Base path:    /api/v1`);
+    console.log(`   Health check: http://localhost:${env.PORT}/health`);
+    console.log(`   Swagger UI:   http://localhost:${env.PORT}/swagger`);
+    console.log(`   Database:     ${env.DB_PATH}`);
+    console.log(`   Session TTL:  ${env.SESSION_TTL_HOURS}h`);
+    console.log('');
   });
 }
