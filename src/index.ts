@@ -43,7 +43,7 @@ export const app = new Elysia({ adapter: node() })
 // Only listen when run directly (so tests can import `app` without binding a port).
 if (process.argv[1] && /index\.(ts|js)$/.test(process.argv[1])) {
   app.listen(env.PORT, () => {
-    console.log(`🦊 Warehouse Login API listening on http://localhost:${env.PORT}`);
+    console.log(`🦊 💕 Warehouse Login API listening on http://localhost:${env.PORT}`);
     console.log(`   Base path:  /api/v1`);
     console.log(`   Swagger UI: http://localhost:${env.PORT}/swagger`);
   });
