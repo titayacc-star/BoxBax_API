@@ -1,0 +1,588 @@
+openapi: 3.1.0
+info:
+  title: Warehouse API
+  version: 1.0.0
+  description: >
+    Phase 1 backend for the Bookstore Warehouse — Login & Role Selection plus Admin Manual
+    Order Entry. Implemented with ElysiaJS on Node.js and a SQLite database.
+
+    **Authentication model (Phase 1)**
+
+    - `POST /api/v1/auth/login` is public but VPN-gated. The VPN gate is driven by the
+      `X-VPN-Verified` request header: send `X-VPN-Verified: true` to proceed; absent or any
+      other value yields `403 VPN_REQUIRED`.
+    - All other endpoints authenticate with `Authorization: Bearer <session_id>`.
+    - The `/api/v1/admin/*` endpoints additionally require the session's active role to be
+      `admin` (set via `POST /api/v1/auth/select-role`); otherwise they return
+      `403 FORBIDDEN_ROLE`.
+  contact:
+    name: Warehouse Platform Team
+servers:
+  - url: http://localhost:3000
+    description: Local development
+
+tags:
+  - name: System
+    description: Service health.
+  - name: Auth
+    description: Login, session lifecycle, and role selection.
+  - name: Admin
+    description: Manual Order Entry — carriers, catalog lookup, and order creation.
+
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      tags: [System]
+      summary: Health check
+      description: Liveness probe. No authentication required.
+      security: []
+      responses:
+        '200':
+          description: Service is up.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  module: { type: string, example: login }
+                  ts: { type: string, format: date-time }
+
+  /api/v1/auth/login:
+    post:
+      operationId: login
+      tags: [Auth]
+      summary: Authenticate and create a session
+      description: >
+        Public endpoint, VPN-gated via the `X-VPN-Verified` header. On success returns a
+        session id (used as the Bearer token), the user, and the roles assigned to the account.
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/VpnVerified'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string, example: jdoe }
+                password: { type: string, format: password, example: 'Passw0rd!' }
+                device_code:
+                  type: string
+                  description: Optional. Binds the session to a registered device.
+                  example: WH-HANDHELD-014
+      responses:
+        '200':
+          description: Authentication succeeded; session created.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  session_id: { type: string, format: uuid }
+                  expires_at: { type: string, format: date-time }
+                  user: { $ref: '#/components/schemas/User' }
+                  roles:
+                    type: array
+                    items: { $ref: '#/components/schemas/RoleCard' }
+                  active_role:
+                    oneOf:
+                      - { type: string }
+                      - { type: 'null' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          description: Username or password is incorrect.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { error: { code: INVALID_CREDENTIALS, message: Username or password is incorrect., field: password } }
+        '403':
+          description: VPN not detected, or supplied device is not registered.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              examples:
+                vpn:
+                  value: { error: { code: VPN_REQUIRED, message: Active VPN connection not detected. Connect to the warehouse network and try again. } }
+                device:
+                  value: { error: { code: DEVICE_NOT_REGISTERED, message: This device is not registered or has been retired., field: device_code } }
+
+  /api/v1/auth/roles:
+    get:
+      operationId: getRoles
+      tags: [Auth]
+      summary: List roles assigned to the current user
+      responses:
+        '200':
+          description: Roles assigned to the account, plus the currently active role.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  roles:
+                    type: array
+                    items: { $ref: '#/components/schemas/RoleCardDetailed' }
+                  active_role:
+                    oneOf:
+                      - { type: string }
+                      - { type: 'null' }
+        '401':
+          $ref: '#/components/responses/SessionInvalid'
+
+  /api/v1/auth/select-role:
+    post:
+      operationId: selectRole
+      tags: [Auth]
+      summary: Select an active role
+      description: Sets the active role for the session and returns the app surface to route to.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [role_code]
+              properties:
+                role_code:
+                  type: string
+                  enum: [picker, packer, supervisor, admin]
+                  example: packer
+      responses:
+        '200':
+          description: Active role set.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  active_role: { type: string, example: packer }
+                  redirect: { $ref: '#/components/schemas/Redirect' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/SessionInvalid'
+        '403':
+          description: The selected role is not assigned to your account.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { error: { code: ROLE_NOT_ASSIGNED, message: The selected role is not assigned to your account., field: role_code } }
+
+  /api/v1/auth/switch-role:
+    post:
+      operationId: switchRole
+      tags: [Auth]
+      summary: Clear the active role (Back to Roles)
+      description: Clears the active role on the session and returns the assigned role cards.
+      responses:
+        '200':
+          description: Active role cleared.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  active_role: { type: 'null' }
+                  roles:
+                    type: array
+                    items: { $ref: '#/components/schemas/RoleCard' }
+        '401':
+          $ref: '#/components/responses/SessionInvalid'
+
+  /api/v1/auth/logout:
+    post:
+      operationId: logout
+      tags: [Auth]
+      summary: Log out and invalidate the session
+      responses:
+        '200':
+          description: Session invalidated.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  redirect: { $ref: '#/components/schemas/Redirect' }
+        '401':
+          $ref: '#/components/responses/SessionInvalid'
+
+  /api/v1/auth/session:
+    get:
+      operationId: getSession
+      tags: [Auth]
+      summary: Get current session state
+      description: Route-guard helper returning the live session and user state.
+      responses:
+        '200':
+          description: Current session state.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  session_id: { type: string, format: uuid }
+                  user:
+                    type: object
+                    properties:
+                      user_id: { type: string }
+                      display_name: { type: string }
+                  active_role:
+                    oneOf:
+                      - { type: string }
+                      - { type: 'null' }
+                  vpn_verified: { type: boolean }
+                  status: { type: string, example: active }
+                  expires_at: { type: string, format: date-time }
+        '401':
+          $ref: '#/components/responses/SessionInvalid'
+
+  /api/v1/admin/carriers:
+    get:
+      operationId: getCarriers
+      tags: [Admin]
+      summary: List active carriers
+      description: >
+        Returns the seeded, active carriers for the Add Order carrier dropdown.
+        Requires the `admin` active role.
+      responses:
+        '200':
+          description: Active carriers.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  carriers:
+                    type: array
+                    items: { $ref: '#/components/schemas/Carrier' }
+        '401':
+          $ref: '#/components/responses/SessionInvalid'
+        '403':
+          $ref: '#/components/responses/ForbiddenRole'
+
+  /api/v1/admin/books/{isbn13}:
+    get:
+      operationId: getBook
+      tags: [Admin]
+      summary: Look up a catalog title by ISBN-13
+      description: >
+        Auto-fills an order line's title and unit price. The ISBN-13 must be 13 digits with a
+        valid check digit. Requires the `admin` active role.
+      parameters:
+        - name: isbn13
+          in: path
+          required: true
+          description: Checksum-valid ISBN-13.
+          schema: { type: string, minLength: 13, maxLength: 13 }
+          example: '9780132350884'
+      responses:
+        '200':
+          description: Catalog title found.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Book' }
+        '400':
+          description: Malformed / non-13-digit / bad-checksum ISBN.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { error: { code: VALIDATION_ERROR, message: A valid 13-digit ISBN-13 is required., field: isbn13 } }
+        '401':
+          $ref: '#/components/responses/SessionInvalid'
+        '403':
+          $ref: '#/components/responses/ForbiddenRole'
+        '404':
+          description: ISBN-13 absent from the catalog.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { error: { code: ISBN_NOT_FOUND, message: ISBN not found in catalog., field: isbn13 } }
+
+  /api/v1/admin/orders:
+    get:
+      operationId: listOrders
+      tags: [Admin]
+      summary: List orders for the Orders inbox
+      description: >
+        Lists persisted orders for the Orders list screen with optional case-insensitive
+        customer-name search (`q`), an inclusive created-date range (`created_from` /
+        `created_to`), and an optional `status` filter. All filters combine with AND and
+        results are sorted by `created_at` descending. This is the reload path that keeps
+        created orders visible after logout or page refresh. Requires the `admin` active role.
+      parameters:
+        - name: q
+          in: query
+          required: false
+          description: Partial, case-insensitive match on customer name.
+          schema: { type: string }
+          example: somchai
+        - name: created_from
+          in: query
+          required: false
+          description: Created date lower bound (inclusive). `YYYY-MM-DD` or ISO 8601 datetime.
+          schema: { type: string }
+          example: '2026-05-01'
+        - name: created_to
+          in: query
+          required: false
+          description: Created date upper bound (inclusive). `YYYY-MM-DD` or ISO 8601 datetime.
+          schema: { type: string }
+          example: '2026-05-17'
+        - name: status
+          in: query
+          required: false
+          description: Optional order status filter.
+          schema:
+            type: string
+            enum: [released, picking, packed, shipped, repack_pending]
+          example: released
+        - name: page
+          in: query
+          required: false
+          description: 1-based page number.
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          required: false
+          description: Page size.
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: Orders matching the filters, newest first.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderList' }
+        '401':
+          $ref: '#/components/responses/SessionInvalid'
+        '403':
+          $ref: '#/components/responses/ForbiddenRole'
+        '422':
+          description: A date parameter is malformed, or `created_from` is after `created_to`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: '`created_from` must be on or before `created_to`.'
+                  field: created_from
+    post:
+      operationId: createOrder
+      tags: [Admin]
+      summary: Create a manual order
+      description: >
+        Validates the form, persists the order and its lines in `released` status, writes an
+        `order_created` audit row, and surfaces the order to the Supervisor inbox. Title and
+        unit price are set authoritatively from the catalog; totals are computed server-side.
+        Requires the `admin` active role.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateOrderRequest' }
+      responses:
+        '201':
+          description: Order created in `released` status.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '401':
+          $ref: '#/components/responses/SessionInvalid'
+        '403':
+          $ref: '#/components/responses/ForbiddenRole'
+        '422':
+          description: >
+            One or more fields are invalid (missing required field, qty < 1, no lines,
+            inactive carrier, or a line ISBN not in the catalog). `error.errors[]` carries one
+            entry per failing field for inline display.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: One or more fields are invalid.
+                  errors:
+                    - { field: 'customer.phone', message: 'Phone is required.' }
+                    - { field: 'lines[1].isbn13', message: 'ISBN not found in catalog.' }
+                    - { field: 'lines[2].qty', message: 'Quantity must be at least 1.' }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Use the `session_id` returned by `POST /api/v1/auth/login` as the bearer token.
+
+  parameters:
+    VpnVerified:
+      name: X-VPN-Verified
+      in: header
+      required: true
+      description: Set to `true` to pass the VPN gate. Absent or any other value yields 403 VPN_REQUIRED.
+      schema:
+        type: string
+        enum: ['true']
+      example: 'true'
+
+  schemas:
+    User:
+      type: object
+      properties:
+        user_id: { type: string }
+        display_name: { type: string }
+        ad_username: { type: string }
+    RoleCard:
+      type: object
+      properties:
+        role_code: { type: string, example: packer }
+        role_name: { type: string, example: Packer }
+    RoleCardDetailed:
+      type: object
+      properties:
+        role_code: { type: string, example: packer }
+        role_name: { type: string, example: Packer }
+        description:
+          oneOf:
+            - { type: string }
+            - { type: 'null' }
+    Redirect:
+      type: object
+      properties:
+        surface: { type: string, example: packer_mobile_home }
+        path: { type: string, example: /packer/home }
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+            field: { type: string }
+            errors:
+              type: array
+              description: Per-field validation failures (create-order, §4).
+              items:
+                type: object
+                properties:
+                  field: { type: string }
+                  message: { type: string }
+
+    Carrier:
+      type: object
+      properties:
+        carrier_id: { type: string, example: '1' }
+        carrier_code: { type: string, example: FLASH }
+        carrier_name: { type: string, example: Flash }
+
+    Book:
+      type: object
+      properties:
+        isbn13: { type: string, example: '9780132350884' }
+        title: { type: string, example: Clean Code }
+        unit_price: { type: string, description: Decimal string., example: '1290.00' }
+        is_active: { type: boolean, example: true }
+
+    CreateOrderRequest:
+      type: object
+      required: [customer, shipping_address, carrier_id, payment_method, payment_status, lines]
+      properties:
+        customer:
+          type: object
+          required: [customer_name, phone]
+          properties:
+            customer_name: { type: string, example: Somchai Prasert }
+            phone: { type: string, example: '0812345678' }
+            email: { type: string, example: somchai@example.com }
+        shipping_address:
+          type: string
+          example: 199/22 Sukhumvit Rd, Khlong Toei, Bangkok 10110
+        carrier_id: { type: integer, example: 1 }
+        payment_method:
+          type: string
+          enum: [credit_card, bank_transfer, cod]
+          example: cod
+        payment_status:
+          type: string
+          enum: [paid, cod]
+          example: cod
+        lines:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [isbn13, qty]
+            properties:
+              isbn13: { type: string, example: '9780132350884' }
+              qty: { type: integer, minimum: 1, example: 2 }
+
+    OrderLine:
+      type: object
+      properties:
+        order_line_id: { type: string, example: '90021' }
+        line_number: { type: integer, example: 1 }
+        isbn13: { type: string, example: '9780132350884' }
+        title: { type: string, example: Clean Code }
+        unit_price: { type: string, example: '1290.00' }
+        qty: { type: integer, example: 2 }
+        line_subtotal: { type: string, example: '2580.00' }
+        status: { type: string, example: open }
+
+    Order:
+      type: object
+      properties:
+        order_id: { type: string, example: '50012' }
+        order_number: { type: string, example: SO-50012 }
+        status: { type: string, example: released }
+        sales_channel: { type: string, example: manual }
+        customer:
+          type: object
+          properties:
+            customer_id: { type: string, example: '3320' }
+            customer_name: { type: string, example: Somchai Prasert }
+            phone: { type: string, example: '0812345678' }
+            email:
+              oneOf:
+                - { type: string }
+                - { type: 'null' }
+        shipping_address: { type: string }
+        carrier_id: { type: string, example: '1' }
+        payment_method: { type: string, example: cod }
+        payment_status: { type: string, example: cod }
+        line_count: { type: integer, example: 2 }
+        order_total: { type: string, example: '3870.00' }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/OrderLine' }
+        released_at: { type: string, format: date-time }
+        created_by: { type: string, example: '1024' }
+        created_at: { type: string, format: date-time }
+
+  responses:
+    ValidationError:
+      description: Required field missing or malformed.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { error: { code: VALIDATION_ERROR, message: Required field missing or malformed., field: username } }
+    SessionInvalid:
+      description: Session is missing, expired, or invalidated.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { error: { code: SESSION_INVALID, message: Your session is invalid or has expired. Please sign in again. } }
+    ForbiddenRole:
+      description: Caller's active role is not `admin`.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { error: { code: FORBIDDEN_ROLE, message: You do not have permission to perform this action. } }
+
+security:
+  - bearerAuth: []

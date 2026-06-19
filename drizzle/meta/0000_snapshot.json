@@ -1,0 +1,5823 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "prevId": "",
+  "version": "6",
+  "dialect": "sqlite",
+  "tables": {
+    "users": {
+      "name": "users",
+      "columns": {
+        "user_id": {
+          "autoincrement": true,
+          "name": "user_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "ad_username": {
+          "autoincrement": false,
+          "name": "ad_username",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_object_guid": {
+          "autoincrement": false,
+          "name": "ad_object_guid",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "display_name": {
+          "autoincrement": false,
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "autoincrement": false,
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "employee_code": {
+          "autoincrement": false,
+          "name": "employee_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "password_hash": {
+          "autoincrement": false,
+          "name": "password_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "default": "'active'",
+          "autoincrement": false,
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "roles": {
+      "name": "roles",
+      "columns": {
+        "role_id": {
+          "autoincrement": true,
+          "name": "role_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "role_code": {
+          "autoincrement": false,
+          "name": "role_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role_name": {
+          "autoincrement": false,
+          "name": "role_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "autoincrement": false,
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_active": {
+          "default": 1,
+          "autoincrement": false,
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "user_roles": {
+      "name": "user_roles",
+      "columns": {
+        "user_role_id": {
+          "autoincrement": true,
+          "name": "user_role_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "user_id": {
+          "autoincrement": false,
+          "name": "user_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role_id": {
+          "autoincrement": false,
+          "name": "role_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "assigned_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "assigned_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "assigned_by": {
+          "autoincrement": false,
+          "name": "assigned_by",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {
+        "user_roles_assigned_by_users_user_id_fk": {
+          "name": "user_roles_assigned_by_users_user_id_fk",
+          "tableFrom": "user_roles",
+          "tableTo": "users",
+          "columnsFrom": [
+            "assigned_by"
+          ],
+          "columnsTo": [
+            "user_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "user_roles_role_id_roles_role_id_fk": {
+          "name": "user_roles_role_id_roles_role_id_fk",
+          "tableFrom": "user_roles",
+          "tableTo": "roles",
+          "columnsFrom": [
+            "role_id"
+          ],
+          "columnsTo": [
+            "role_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "user_roles_user_id_users_user_id_fk": {
+          "name": "user_roles_user_id_users_user_id_fk",
+          "tableFrom": "user_roles",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "user_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "stations": {
+      "name": "stations",
+      "columns": {
+        "station_id": {
+          "autoincrement": true,
+          "name": "station_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "station_code": {
+          "autoincrement": false,
+          "name": "station_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "zone_id": {
+          "autoincrement": false,
+          "name": "zone_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "printer_id": {
+          "autoincrement": false,
+          "name": "printer_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scale_id": {
+          "autoincrement": false,
+          "name": "scale_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_online": {
+          "default": 1,
+          "autoincrement": false,
+          "name": "is_online",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "devices": {
+      "name": "devices",
+      "columns": {
+        "device_id": {
+          "autoincrement": true,
+          "name": "device_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "device_code": {
+          "autoincrement": false,
+          "name": "device_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "device_type": {
+          "autoincrement": false,
+          "name": "device_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "station_id": {
+          "autoincrement": false,
+          "name": "station_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_registered": {
+          "default": 1,
+          "autoincrement": false,
+          "name": "is_registered",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "default": "'active'",
+          "autoincrement": false,
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_seen_at": {
+          "autoincrement": false,
+          "name": "last_seen_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {
+        "devices_station_id_stations_station_id_fk": {
+          "name": "devices_station_id_stations_station_id_fk",
+          "tableFrom": "devices",
+          "tableTo": "stations",
+          "columnsFrom": [
+            "station_id"
+          ],
+          "columnsTo": [
+            "station_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "sessions": {
+      "name": "sessions",
+      "columns": {
+        "session_id": {
+          "autoincrement": false,
+          "name": "session_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "user_id": {
+          "autoincrement": false,
+          "name": "user_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "device_id": {
+          "autoincrement": false,
+          "name": "device_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "active_role": {
+          "autoincrement": false,
+          "name": "active_role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "vpn_verified": {
+          "default": 0,
+          "autoincrement": false,
+          "name": "vpn_verified",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "issued_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "issued_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "autoincrement": false,
+          "name": "expires_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "invalidated_at": {
+          "autoincrement": false,
+          "name": "invalidated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "default": "'active'",
+          "autoincrement": false,
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {
+        "idx_sessions_user": {
+          "name": "idx_sessions_user",
+          "columns": [
+            "user_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "sessions_device_id_devices_device_id_fk": {
+          "name": "sessions_device_id_devices_device_id_fk",
+          "tableFrom": "sessions",
+          "tableTo": "devices",
+          "columnsFrom": [
+            "device_id"
+          ],
+          "columnsTo": [
+            "device_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "sessions_user_id_users_user_id_fk": {
+          "name": "sessions_user_id_users_user_id_fk",
+          "tableFrom": "sessions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "user_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "audit_log": {
+      "name": "audit_log",
+      "columns": {
+        "audit_id": {
+          "autoincrement": true,
+          "name": "audit_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "actor_user_id": {
+          "autoincrement": false,
+          "name": "actor_user_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_role": {
+          "autoincrement": false,
+          "name": "actor_role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "event_type": {
+          "autoincrement": false,
+          "name": "event_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "entity_type": {
+          "autoincrement": false,
+          "name": "entity_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "entity_id": {
+          "autoincrement": false,
+          "name": "entity_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "payload_before": {
+          "autoincrement": false,
+          "name": "payload_before",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "payload_after": {
+          "autoincrement": false,
+          "name": "payload_after",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "device_id": {
+          "autoincrement": false,
+          "name": "device_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {
+        "idx_audit_event": {
+          "name": "idx_audit_event",
+          "columns": [
+            "event_type"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "audit_log_device_id_devices_device_id_fk": {
+          "name": "audit_log_device_id_devices_device_id_fk",
+          "tableFrom": "audit_log",
+          "tableTo": "devices",
+          "columnsFrom": [
+            "device_id"
+          ],
+          "columnsTo": [
+            "device_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "audit_log_actor_user_id_users_user_id_fk": {
+          "name": "audit_log_actor_user_id_users_user_id_fk",
+          "tableFrom": "audit_log",
+          "tableTo": "users",
+          "columnsFrom": [
+            "actor_user_id"
+          ],
+          "columnsTo": [
+            "user_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "carriers": {
+      "name": "carriers",
+      "columns": {
+        "carrier_id": {
+          "autoincrement": true,
+          "name": "carrier_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "carrier_code": {
+          "autoincrement": false,
+          "name": "carrier_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "carrier_name": {
+          "autoincrement": false,
+          "name": "carrier_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cutoff_time": {
+          "autoincrement": false,
+          "name": "cutoff_time",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_active": {
+          "default": 1,
+          "autoincrement": false,
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "books": {
+      "name": "books",
+      "columns": {
+        "isbn13": {
+          "autoincrement": false,
+          "name": "isbn13",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "title": {
+          "autoincrement": false,
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author": {
+          "autoincrement": false,
+          "name": "author",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "publisher": {
+          "autoincrement": false,
+          "name": "publisher",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "unit_price": {
+          "autoincrement": false,
+          "name": "unit_price",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "weight_g": {
+          "autoincrement": false,
+          "name": "weight_g",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cover_image_url": {
+          "autoincrement": false,
+          "name": "cover_image_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_active": {
+          "default": 1,
+          "autoincrement": false,
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "customers": {
+      "name": "customers",
+      "columns": {
+        "customer_id": {
+          "autoincrement": true,
+          "name": "customer_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "customer_name": {
+          "autoincrement": false,
+          "name": "customer_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "phone": {
+          "autoincrement": false,
+          "name": "phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "autoincrement": false,
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "orders": {
+      "name": "orders",
+      "columns": {
+        "order_id": {
+          "autoincrement": true,
+          "name": "order_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "order_number": {
+          "autoincrement": false,
+          "name": "order_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "customer_id": {
+          "autoincrement": false,
+          "name": "customer_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sales_channel": {
+          "default": "'manual'",
+          "autoincrement": false,
+          "name": "sales_channel",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "carrier_id": {
+          "autoincrement": false,
+          "name": "carrier_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "payment_method": {
+          "autoincrement": false,
+          "name": "payment_method",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "payment_status": {
+          "autoincrement": false,
+          "name": "payment_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "default": "'released'",
+          "autoincrement": false,
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "line_count": {
+          "default": 0,
+          "autoincrement": false,
+          "name": "line_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "order_total": {
+          "default": 0,
+          "autoincrement": false,
+          "name": "order_total",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "shipping_address": {
+          "autoincrement": false,
+          "name": "shipping_address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "released_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "released_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_by": {
+          "autoincrement": false,
+          "name": "created_by",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {
+        "idx_orders_released": {
+          "name": "idx_orders_released",
+          "columns": [
+            "released_at"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "orders_created_by_users_user_id_fk": {
+          "name": "orders_created_by_users_user_id_fk",
+          "tableFrom": "orders",
+          "tableTo": "users",
+          "columnsFrom": [
+            "created_by"
+          ],
+          "columnsTo": [
+            "user_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "orders_carrier_id_carriers_carrier_id_fk": {
+          "name": "orders_carrier_id_carriers_carrier_id_fk",
+          "tableFrom": "orders",
+          "tableTo": "carriers",
+          "columnsFrom": [
+            "carrier_id"
+          ],
+          "columnsTo": [
+            "carrier_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "orders_customer_id_customers_customer_id_fk": {
+          "name": "orders_customer_id_customers_customer_id_fk",
+          "tableFrom": "orders",
+          "tableTo": "customers",
+          "columnsFrom": [
+            "customer_id"
+          ],
+          "columnsTo": [
+            "customer_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "order_lines": {
+      "name": "order_lines",
+      "columns": {
+        "order_line_id": {
+          "autoincrement": true,
+          "name": "order_line_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "order_id": {
+          "autoincrement": false,
+          "name": "order_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "line_number": {
+          "autoincrement": false,
+          "name": "line_number",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "isbn13": {
+          "autoincrement": false,
+          "name": "isbn13",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "autoincrement": false,
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unit_price": {
+          "autoincrement": false,
+          "name": "unit_price",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "qty": {
+          "autoincrement": false,
+          "name": "qty",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "line_subtotal": {
+          "autoincrement": false,
+          "name": "line_subtotal",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "default": "'open'",
+          "autoincrement": false,
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {
+        "idx_order_lines_order": {
+          "name": "idx_order_lines_order",
+          "columns": [
+            "order_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "order_lines_isbn13_books_isbn13_fk": {
+          "name": "order_lines_isbn13_books_isbn13_fk",
+          "tableFrom": "order_lines",
+          "tableTo": "books",
+          "columnsFrom": [
+            "isbn13"
+          ],
+          "columnsTo": [
+            "isbn13"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "order_lines_order_id_orders_order_id_fk": {
+          "name": "order_lines_order_id_orders_order_id_fk",
+          "tableFrom": "order_lines",
+          "tableTo": "orders",
+          "columnsFrom": [
+            "order_id"
+          ],
+          "columnsTo": [
+            "order_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "warehouses": {
+      "name": "warehouses",
+      "columns": {
+        "warehouse_id": {
+          "autoincrement": true,
+          "name": "warehouse_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "warehouse_code": {
+          "autoincrement": false,
+          "name": "warehouse_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "autoincrement": false,
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_active": {
+          "default": 1,
+          "autoincrement": false,
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "zones": {
+      "name": "zones",
+      "columns": {
+        "zone_id": {
+          "autoincrement": true,
+          "name": "zone_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "zone_code": {
+          "autoincrement": false,
+          "name": "zone_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "warehouse_id": {
+          "autoincrement": false,
+          "name": "warehouse_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "zone_type": {
+          "autoincrement": false,
+          "name": "zone_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_active": {
+          "default": 1,
+          "autoincrement": false,
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {
+        "zones_warehouse_id_warehouses_warehouse_id_fk": {
+          "name": "zones_warehouse_id_warehouses_warehouse_id_fk",
+          "tableFrom": "zones",
+          "tableTo": "warehouses",
+          "columnsFrom": [
+            "warehouse_id"
+          ],
+          "columnsTo": [
+            "warehouse_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "shelf_locations": {
+      "name": "shelf_locations",
+      "columns": {
+        "shelf_location_id": {
+          "autoincrement": true,
+          "name": "shelf_location_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "location_code": {
+          "autoincrement": false,
+          "name": "location_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "zone_id": {
+          "autoincrement": false,
+          "name": "zone_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aisle": {
+          "autoincrement": false,
+          "name": "aisle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bay": {
+          "autoincrement": false,
+          "name": "bay",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "level": {
+          "autoincrement": false,
+          "name": "level",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_active": {
+          "default": 1,
+          "autoincrement": false,
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {
+        "shelf_locations_zone_id_zones_zone_id_fk": {
+          "name": "shelf_locations_zone_id_zones_zone_id_fk",
+          "tableFrom": "shelf_locations",
+          "tableTo": "zones",
+          "columnsFrom": [
+            "zone_id"
+          ],
+          "columnsTo": [
+            "zone_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "book_shelf": {
+      "name": "book_shelf",
+      "columns": {
+        "isbn13": {
+          "autoincrement": false,
+          "name": "isbn13",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "shelf_location_id": {
+          "autoincrement": false,
+          "name": "shelf_location_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {
+        "book_shelf_shelf_location_id_shelf_locations_shelf_location_id_fk": {
+          "name": "book_shelf_shelf_location_id_shelf_locations_shelf_location_id_fk",
+          "tableFrom": "book_shelf",
+          "tableTo": "shelf_locations",
+          "columnsFrom": [
+            "shelf_location_id"
+          ],
+          "columnsTo": [
+            "shelf_location_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "book_shelf_isbn13_books_isbn13_fk": {
+          "name": "book_shelf_isbn13_books_isbn13_fk",
+          "tableFrom": "book_shelf",
+          "tableTo": "books",
+          "columnsFrom": [
+            "isbn13"
+          ],
+          "columnsTo": [
+            "isbn13"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "cartons": {
+      "name": "cartons",
+      "columns": {
+        "carton_id": {
+          "autoincrement": true,
+          "name": "carton_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "carton_code": {
+          "autoincrement": false,
+          "name": "carton_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "inner_l_mm": {
+          "autoincrement": false,
+          "name": "inner_l_mm",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "inner_w_mm": {
+          "autoincrement": false,
+          "name": "inner_w_mm",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "inner_h_mm": {
+          "autoincrement": false,
+          "name": "inner_h_mm",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "max_weight_g": {
+          "autoincrement": false,
+          "name": "max_weight_g",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_active": {
+          "default": 1,
+          "autoincrement": false,
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "totes": {
+      "name": "totes",
+      "columns": {
+        "tote_id": {
+          "autoincrement": true,
+          "name": "tote_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "tote_code": {
+          "autoincrement": false,
+          "name": "tote_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "default": "'available'",
+          "autoincrement": false,
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "current_zone_id": {
+          "autoincrement": false,
+          "name": "current_zone_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {
+        "totes_current_zone_id_zones_zone_id_fk": {
+          "name": "totes_current_zone_id_zones_zone_id_fk",
+          "tableFrom": "totes",
+          "tableTo": "zones",
+          "columnsFrom": [
+            "current_zone_id"
+          ],
+          "columnsTo": [
+            "zone_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "wave_windows": {
+      "name": "wave_windows",
+      "columns": {
+        "wave_window_id": {
+          "autoincrement": true,
+          "name": "wave_window_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "carrier_id": {
+          "autoincrement": false,
+          "name": "carrier_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "window_start": {
+          "autoincrement": false,
+          "name": "window_start",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "window_end": {
+          "autoincrement": false,
+          "name": "window_end",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "days_of_week": {
+          "autoincrement": false,
+          "name": "days_of_week",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_active": {
+          "default": 1,
+          "autoincrement": false,
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {
+        "wave_windows_carrier_id_carriers_carrier_id_fk": {
+          "name": "wave_windows_carrier_id_carriers_carrier_id_fk",
+          "tableFrom": "wave_windows",
+          "tableTo": "carriers",
+          "columnsFrom": [
+            "carrier_id"
+          ],
+          "columnsTo": [
+            "carrier_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "routing_strategies": {
+      "name": "routing_strategies",
+      "columns": {
+        "routing_strategy_id": {
+          "autoincrement": true,
+          "name": "routing_strategy_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "strategy_type": {
+          "autoincrement": false,
+          "name": "strategy_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_active": {
+          "default": 0,
+          "autoincrement": false,
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sshape_traversal_direction": {
+          "autoincrement": false,
+          "name": "sshape_traversal_direction",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aco_ants": {
+          "autoincrement": false,
+          "name": "aco_ants",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aco_iterations": {
+          "autoincrement": false,
+          "name": "aco_iterations",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aco_evaporation": {
+          "autoincrement": false,
+          "name": "aco_evaporation",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tsp_time_budget_ms": {
+          "autoincrement": false,
+          "name": "tsp_time_budget_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_by": {
+          "autoincrement": false,
+          "name": "updated_by",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {
+        "routing_strategies_updated_by_users_user_id_fk": {
+          "name": "routing_strategies_updated_by_users_user_id_fk",
+          "tableFrom": "routing_strategies",
+          "tableTo": "users",
+          "columnsFrom": [
+            "updated_by"
+          ],
+          "columnsTo": [
+            "user_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "waves": {
+      "name": "waves",
+      "columns": {
+        "wave_id": {
+          "autoincrement": true,
+          "name": "wave_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "wave_number": {
+          "autoincrement": false,
+          "name": "wave_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "carrier_id": {
+          "autoincrement": false,
+          "name": "carrier_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "carrier_cutoff_at": {
+          "autoincrement": false,
+          "name": "carrier_cutoff_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "wave_window_id": {
+          "autoincrement": false,
+          "name": "wave_window_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "routing_strategy_id": {
+          "autoincrement": false,
+          "name": "routing_strategy_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "default": "'building'",
+          "autoincrement": false,
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "order_count": {
+          "default": 0,
+          "autoincrement": false,
+          "name": "order_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "line_count": {
+          "default": 0,
+          "autoincrement": false,
+          "name": "line_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tour_count": {
+          "default": 0,
+          "autoincrement": false,
+          "name": "tour_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "projected_pick_minutes": {
+          "autoincrement": false,
+          "name": "projected_pick_minutes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "projected_walk_meters": {
+          "autoincrement": false,
+          "name": "projected_walk_meters",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "progress_pct": {
+          "default": 0,
+          "autoincrement": false,
+          "name": "progress_pct",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "approved_by": {
+          "autoincrement": false,
+          "name": "approved_by",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "approved_at": {
+          "autoincrement": false,
+          "name": "approved_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {
+        "idx_waves_status": {
+          "name": "idx_waves_status",
+          "columns": [
+            "status"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "waves_approved_by_users_user_id_fk": {
+          "name": "waves_approved_by_users_user_id_fk",
+          "tableFrom": "waves",
+          "tableTo": "users",
+          "columnsFrom": [
+            "approved_by"
+          ],
+          "columnsTo": [
+            "user_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "waves_routing_strategy_id_routing_strategies_routing_strategy_id_fk": {
+          "name": "waves_routing_strategy_id_routing_strategies_routing_strategy_id_fk",
+          "tableFrom": "waves",
+          "tableTo": "routing_strategies",
+          "columnsFrom": [
+            "routing_strategy_id"
+          ],
+          "columnsTo": [
+            "routing_strategy_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "waves_wave_window_id_wave_windows_wave_window_id_fk": {
+          "name": "waves_wave_window_id_wave_windows_wave_window_id_fk",
+          "tableFrom": "waves",
+          "tableTo": "wave_windows",
+          "columnsFrom": [
+            "wave_window_id"
+          ],
+          "columnsTo": [
+            "wave_window_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "waves_carrier_id_carriers_carrier_id_fk": {
+          "name": "waves_carrier_id_carriers_carrier_id_fk",
+          "tableFrom": "waves",
+          "tableTo": "carriers",
+          "columnsFrom": [
+            "carrier_id"
+          ],
+          "columnsTo": [
+            "carrier_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "wave_orders": {
+      "name": "wave_orders",
+      "columns": {
+        "wave_order_id": {
+          "autoincrement": true,
+          "name": "wave_order_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "wave_id": {
+          "autoincrement": false,
+          "name": "wave_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "order_id": {
+          "autoincrement": false,
+          "name": "order_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "assigned_tour_id": {
+          "autoincrement": false,
+          "name": "assigned_tour_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "added_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "added_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {
+        "wave_orders_assigned_tour_id_tours_tour_id_fk": {
+          "name": "wave_orders_assigned_tour_id_tours_tour_id_fk",
+          "tableFrom": "wave_orders",
+          "tableTo": "tours",
+          "columnsFrom": [
+            "assigned_tour_id"
+          ],
+          "columnsTo": [
+            "tour_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "wave_orders_order_id_orders_order_id_fk": {
+          "name": "wave_orders_order_id_orders_order_id_fk",
+          "tableFrom": "wave_orders",
+          "tableTo": "orders",
+          "columnsFrom": [
+            "order_id"
+          ],
+          "columnsTo": [
+            "order_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "wave_orders_wave_id_waves_wave_id_fk": {
+          "name": "wave_orders_wave_id_waves_wave_id_fk",
+          "tableFrom": "wave_orders",
+          "tableTo": "waves",
+          "columnsFrom": [
+            "wave_id"
+          ],
+          "columnsTo": [
+            "wave_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "tours": {
+      "name": "tours",
+      "columns": {
+        "tour_id": {
+          "autoincrement": true,
+          "name": "tour_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "wave_id": {
+          "autoincrement": false,
+          "name": "wave_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "picker_user_id": {
+          "autoincrement": false,
+          "name": "picker_user_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "seq": {
+          "default": 1,
+          "autoincrement": false,
+          "name": "seq",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "default": "'in_progress'",
+          "autoincrement": false,
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "default": "(strftime('%Y-%m-%dT%H:%M:%SZ','now'))",
+          "autoincrement": false,
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {
+        "idx_tours_status": {
+          "name": "idx_tours_status",
+          "columns": [
+            "status"
+          ],
+          "isUnique": false
+        },
+        "idx_tours_wave": {
+          "name": "idx_tours_wave",
+          "columns": [
+            "wave_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "tours_picker_user_id_users_user_id_fk": {
+          "name": "tours_picker_user_id_users_user_id_fk",
+          "tableFrom": "tours",
+          "tableTo": "users",
+          "columnsFrom": [
+            "picker_user_id"
+          ],
+          "columnsTo": [
+            "user_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "tours_wave_id_waves_wave_id_fk": {
+          "name": "tours_wave_id_waves_wave_id_fk",
+          "tableFrom": "tours",
+          "tableTo": "waves",
+          "columnsFrom": [
+            "wave_id"
+          ],
+          "columnsTo": [
+            "wave_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "tour_stops": {
+      "name": "tour_stops",
+      "columns": {
+        "tour_stop_id": {
+          "autoincrement": true,
+          "name": "tour_stop_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "tour_id": {
+          "autoincrement": false,
+          "name": "tour_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "seq": {
+          "autoincrement": false,
+          "name": "seq",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "shelf_location_id": {
+          "autoincrement": false,
+          "name": "shelf_location_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "location_code": {
+          "autoincrement": false,
+          "name": "location_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "isbn13": {
+          "autoincrement": false,
+          "name": "isbn13",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "qty": {
+          "autoincrement": false,
+          "name": "qty",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "order_id": {
+          "autoincrement": false,
+          "name": "order_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {
+        "idx_tour_stops_tour": {
+          "name": "idx_tour_stops_tour",
+          "columns": [
+            "tour_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "tour_stops_order_id_orders_order_id_fk": {
+          "name": "tour_stops_order_id_orders_order_id_fk",
+          "tableFrom": "tour_stops",
+          "tableTo": "orders",
+          "columnsFrom": [
+            "order_id"
+          ],
+          "columnsTo": [
+            "order_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "tour_stops_shelf_location_id_shelf_locations_shelf_location_id_fk": {
+          "name": "tour_stops_shelf_location_id_shelf_locations_shelf_location_id_fk",
+          "tableFrom": "tour_stops",
+          "tableTo": "shelf_locations",
+          "columnsFrom": [
+            "shelf_location_id"
+          ],
+          "columnsTo": [
+            "shelf_location_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "tour_stops_tour_id_tours_tour_id_fk": {
+          "name": "tour_stops_tour_id_tours_tour_id_fk",
+          "tableFrom": "tour_stops",
+          "tableTo": "tours",
+          "columnsFrom": [
+            "tour_id"
+          ],
+          "columnsTo": [
+            "tour_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "manifests": {
+      "name": "manifests",
+      "columns": {
+        "manifest_id": {
+          "autoincrement": true,
+          "name": "manifest_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "manifest_number": {
+          "autoincrement": false,
+          "name": "manifest_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "carrier_id": {
+          "autoincrement": false,
+          "name": "carrier_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "manifest_date": {
+          "autoincrement": false,
+          "name": "manifest_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "shipment_count": {
+          "default": 0,
+          "autoincrement": false,
+          "name": "shipment_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "manifest_pdf_url": {
+          "autoincrement": false,
+          "name": "manifest_pdf_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "electronic_feed_ref": {
+          "autoincrement": false,
+          "name": "electronic_feed_ref",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "default": "'building'",
+          "autoincrement": false,
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "built_by": {
+          "autoincrement": false,
+          "name": "built_by",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "built_at": {
+          "autoincrement": false,
+          "name": "built_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "signed_by": {
+          "autoincrement": false,
+          "name": "signed_by",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "signed_at": {
+          "autoincrement": false,
+          "name": "signed_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {},
+      "foreignKeys": {
+        "manifests_signed_by_users_user_id_fk": {
+          "name": "manifests_signed_by_users_user_id_fk",
+          "tableFrom": "manifests",
+          "tableTo": "users",
+          "columnsFrom": [
+            "signed_by"
+          ],
+          "columnsTo": [
+            "user_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "manifests_built_by_users_user_id_fk": {
+          "name": "manifests_built_by_users_user_id_fk",
+          "tableFrom": "manifests",
+          "tableTo": "users",
+          "columnsFrom": [
+            "built_by"
+          ],
+          "columnsTo": [
+            "user_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "manifests_carrier_id_carriers_carrier_id_fk": {
+          "name": "manifests_carrier_id_carriers_carrier_id_fk",
+          "tableFrom": "manifests",
+          "tableTo": "carriers",
+          "columnsFrom": [
+            "carrier_id"
+          ],
+          "columnsTo": [
+            "carrier_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    },
+    "shipments": {
+      "name": "shipments",
+      "columns": {
+        "shipment_id": {
+          "autoincrement": true,
+          "name": "shipment_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": false
+        },
+        "order_id": {
+          "autoincrement": false,
+          "name": "order_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "carrier_id": {
+          "autoincrement": false,
+          "name": "carrier_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "carton_count": {
+          "default": 1,
+          "autoincrement": false,
+          "name": "carton_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "carrier_handoff_state": {
+          "default": "'packed'",
+          "autoincrement": false,
+          "name": "carrier_handoff_state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "packed_at": {
+          "autoincrement": false,
+          "name": "packed_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "manifest_id": {
+          "autoincrement": false,
+          "name": "manifest_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {},
+      "indexes": {
+        "idx_shipments_handoff": {
+          "name": "idx_shipments_handoff",
+          "columns": [
+            "carrier_handoff_state"
+          ],
+          "isUnique": false
+        },
+        "idx_shipments_carrier": {
+          "name": "idx_shipments_carrier",
+          "columns": [
+            "carrier_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "shipments_manifest_id_manifests_manifest_id_fk": {
+          "name": "shipments_manifest_id_manifests_manifest_id_fk",
+          "tableFrom": "shipments",
+          "tableTo": "manifests",
+          "columnsFrom": [
+            "manifest_id"
+          ],
+          "columnsTo": [
+            "manifest_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "shipments_carrier_id_carriers_carrier_id_fk": {
+          "name": "shipments_carrier_id_carriers_carrier_id_fk",
+          "tableFrom": "shipments",
+          "tableTo": "carriers",
+          "columnsFrom": [
+            "carrier_id"
+          ],
+          "columnsTo": [
+            "carrier_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "shipments_order_id_orders_order_id_fk": {
+          "name": "shipments_order_id_orders_order_id_fk",
+          "tableFrom": "shipments",
+          "tableTo": "orders",
+          "columnsFrom": [
+            "order_id"
+          ],
+          "columnsTo": [
+            "order_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "users_check_1": {
+          "name": "users_check_1",
+          "value": "status IN ('active','disabled'"
+        },
+        "roles_check_2": {
+          "name": "roles_check_2",
+          "value": "role_code IN ('picker','packer','supervisor','admin'"
+        },
+        "roles_check_3": {
+          "name": "roles_check_3",
+          "value": "is_active IN (0,1"
+        },
+        "stations_check_4": {
+          "name": "stations_check_4",
+          "value": "is_online IN (0,1"
+        },
+        "devices_check_5": {
+          "name": "devices_check_5",
+          "value": "device_type IN ('handheld','mobile','pack_station','web'"
+        },
+        "devices_check_6": {
+          "name": "devices_check_6",
+          "value": "is_registered IN (0,1"
+        },
+        "devices_check_7": {
+          "name": "devices_check_7",
+          "value": "status IN ('active','retired'"
+        },
+        "sessions_check_8": {
+          "name": "sessions_check_8",
+          "value": "active_role IN ('picker','packer','supervisor','admin'"
+        },
+        "sessions_check_9": {
+          "name": "sessions_check_9",
+          "value": "vpn_verified IN (0,1"
+        },
+        "sessions_check_10": {
+          "name": "sessions_check_10",
+          "value": "status IN ('active','expired','invalidated'"
+        },
+        "audit_log_check_11": {
+          "name": "audit_log_check_11",
+          "value": "actor_role IN ('picker','packer','supervisor','admin'"
+        },
+        "carriers_check_12": {
+          "name": "carriers_check_12",
+          "value": "is_active IN (0,1"
+        },
+        "books_check_13": {
+          "name": "books_check_13",
+          "value": "length(isbn13"
+        },
+        "books_check_14": {
+          "name": "books_check_14",
+          "value": "is_active IN (0,1"
+        },
+        "orders_check_15": {
+          "name": "orders_check_15",
+          "value": "sales_channel IN ('website','shopee','lazada','manual'"
+        },
+        "orders_check_16": {
+          "name": "orders_check_16",
+          "value": "payment_method IN ('credit_card','bank_transfer','cod'"
+        },
+        "orders_check_17": {
+          "name": "orders_check_17",
+          "value": "payment_status IN ('paid','cod'"
+        },
+        "orders_check_18": {
+          "name": "orders_check_18",
+          "value": "status IN ('released','picking','packed','shipped','repack_pending'"
+        },
+        "order_lines_check_19": {
+          "name": "order_lines_check_19",
+          "value": "qty >= 1"
+        },
+        "order_lines_check_20": {
+          "name": "order_lines_check_20",
+          "value": "status IN ('open','picked','short_picked','substituted','cancelled'"
+        },
+        "warehouses_check_21": {
+          "name": "warehouses_check_21",
+          "value": "is_active IN (0,1"
+        },
+        "zones_check_22": {
+          "name": "zones_check_22",
+          "value": "zone_type IN ('pick','pack','dispatch'"
+        },
+        "zones_check_23": {
+          "name": "zones_check_23",
+          "value": "is_active IN (0,1"
+        },
+        "shelf_locations_check_24": {
+          "name": "shelf_locations_check_24",
+          "value": "is_active IN (0,1"
+        },
+        "cartons_check_25": {
+          "name": "cartons_check_25",
+          "value": "is_active IN (0,1"
+        },
+        "totes_check_26": {
+          "name": "totes_check_26",
+          "value": "status IN ('available','in_use','retired'"
+        },
+        "wave_windows_check_27": {
+          "name": "wave_windows_check_27",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_28": {
+          "name": "routing_strategies_check_28",
+          "value": "strategy_type IN ('s_shape','aco','tsp'"
+        },
+        "routing_strategies_check_29": {
+          "name": "routing_strategies_check_29",
+          "value": "is_active IN (0,1"
+        },
+        "routing_strategies_check_30": {
+          "name": "routing_strategies_check_30",
+          "value": "sshape_traversal_direction IN ('left_right','right_left'"
+        },
+        "waves_check_31": {
+          "name": "waves_check_31",
+          "value": "status IN ('building','picking','packing','complete','rejected'"
+        },
+        "tours_check_32": {
+          "name": "tours_check_32",
+          "value": "status IN ('pending','in_progress','complete'"
+        },
+        "manifests_check_33": {
+          "name": "manifests_check_33",
+          "value": "status IN ('building','signed'"
+        },
+        "shipments_check_34": {
+          "name": "shipments_check_34",
+          "value": "carrier_handoff_state IN ('packed','staged','handed_off'"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  }
+}
